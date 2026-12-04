@@ -1208,6 +1208,8 @@
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', 'newAppBlocker')" title="Bullet List">&bull; List</button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertOrderedList', 'newAppBlocker')" title="Numbered List">1. List</button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichLink('newAppBlocker')" title="Insert Link">Link</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearFormat('newAppBlocker')" title="Clear Formatting">Clear Format</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearAll('newAppBlocker')" title="Clear Text">Clear</button>
               </div>
               <div id="newAppBlocker" class="rte-editor rte-compact" contenteditable="true" data-placeholder="Any known risks, dependencies, or notes..."></div>
             </div>
@@ -1747,7 +1749,8 @@
             <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', '${id}')" title="Bullet List">&bull; List</button>
             <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertOrderedList', '${id}')" title="Numbered List">1. List</button>
             <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichLink('${id}')" title="Insert Link">Link</button>
-            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('removeFormat', '${id}')" title="Clear Formatting">Clear</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearFormat('${id}')" title="Clear Formatting">Clear Format</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearAll('${id}')" title="Clear Text">Clear</button>
           </div>
           <div id="${id}" class="rte-editor ${compact ? "rte-compact" : ""}" contenteditable="true" data-placeholder="${escapeHtml(placeholder || "")}" oninput="${onInput}">${safeVal}</div>
         </div>
@@ -1769,6 +1772,45 @@
       if (!url) return;
       el.focus();
       document.execCommand("createLink", false, url);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function execRichClearFormat(editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.focus();
+      const sel = window.getSelection();
+      const hasSelectionInEl = sel && !sel.isCollapsed && sel.rangeCount > 0 && el.contains(sel.anchorNode);
+
+      if (hasSelectionInEl) {
+        document.execCommand("removeFormat", false, null);
+        document.execCommand("unlink", false, null);
+        const anchorEl = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        if (anchorEl && anchorEl.closest("ul")) {
+          document.execCommand("insertUnorderedList", false, null);
+        } else if (anchorEl && anchorEl.closest("ol")) {
+          document.execCommand("insertOrderedList", false, null);
+        }
+      } else {
+        const plain = (el.innerText || "").replace(/\r\n/g, "\n").trimEnd();
+        el.innerHTML = plain ? escapeHtml(plain).replace(/\n/g, "<br>") : "";
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        document.execCommand("removeFormat", false, null);
+      }
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function execRichClearAll(editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.innerHTML = "";
+      el.focus();
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }
 
