@@ -1030,7 +1030,7 @@
     <header class="header">
       <div class="header-title">
         <h1 id="headerTitle">Application Support Onboarding Dashboard</h1>
-        <p id="lastUpdatedLabel">Stakeholder Readiness &amp; Handover Tracker &bull; As of Dec 3, 2026</p>
+        <p id="lastUpdatedLabel">Stakeholder Readiness Tracker &bull; As of Dec 4, 2026</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="themeToggleBtn" title="Toggle Light/Dark Mode">Theme</button>
@@ -1994,7 +1994,7 @@
         el.style.display = "none";
       });
       document.getElementById("headerTitle").textContent = `${app.name} — Onboarding Status`;
-      document.getElementById("lastUpdatedLabel").textContent = `Application Support Onboarding • As of Dec 3, 2026`;
+      document.getElementById("lastUpdatedLabel").textContent = `Application Support Onboarding • As of Dec 4, 2026`;
       document.getElementById("stakeholderSpace").innerHTML = buildStakeholderInnerHtml(app, isPreview);
     }
 
@@ -2005,7 +2005,7 @@
         el.style.display = "";
       });
       document.getElementById("headerTitle").textContent = "Application Support Onboarding Dashboard";
-      document.getElementById("lastUpdatedLabel").textContent = "Stakeholder Readiness & Handover Tracker • As of Dec 3, 2026";
+      document.getElementById("lastUpdatedLabel").textContent = "Stakeholder Readiness Tracker • As of Dec 4, 2026";
     }
 
     function getScopedUrl(app) {
@@ -2049,7 +2049,7 @@
     <header class="header">
       <div class="header-title">
         <h1>${escapeHtml(app.name)} — Onboarding Status</h1>
-        <p>Application Support Onboarding &bull; As of Dec 3, 2026</p>
+        <p>Application Support Onboarding &bull; As of Dec 4, 2026</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="themeToggleBtn">${currentTheme === "dark" ? "Light Mode" : "Dark Mode"}</button>
