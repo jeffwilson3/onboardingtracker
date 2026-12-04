@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Support Onboarding Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9f9fb;
+      --border: #e5e5ea;
+      --border-strong: #d1d1d6;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-muted: #86868b;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --green: #1f9d55;
+      --green-soft: rgba(31, 157, 85, 0.12);
+      --amber: #c77700;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #d93025;
+      --red-soft: rgba(217, 48, 37, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --gray-soft: rgba(142, 142, 147, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111214;
+      --surface: #1c1c1e;
+      --surface-alt: #242426;
+      --border: #2c2c2e;
+      --border-strong: #3a3a3c;
+      --text: #f5f5f7;
+      --text-secondary: #aeaeb2;
+      --text-muted: #8e8e93;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.18);
+      --purple: #bf5af2;
+      --purple-soft: rgba(191, 90, 242, 0.18);
+      --gray-soft: rgba(142, 142, 147, 0.22);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .header-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Charts / Analytics Row */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 1100px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Stage Pipeline Bars */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 36px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    #stageChart .bar-row {
+      grid-template-columns: max-content 1fr 28px;
+      gap: 12px;
+    }
+
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-label {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #stageChart .bar-label {
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-count {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Upcoming Milestones */
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .milestone-item:hover {
+      border-color: var(--accent);
+    }
+
+    .milestone-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .milestone-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .milestone-date {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls / Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filters-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .search-input, .select-input {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-input:focus, .select-input:focus {
+      border-color: var(--accent);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .view-toggle button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 12px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover {
+      color: var(--text);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-alt);
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      vertical-align: middle;
+    }
+
+    .app-cell-name {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .app-cell-domain {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: var(--gray-soft); color: var(--text-secondary); }
+
+    /* Progress bar in table */
+    .progress-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 120px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      width: 34px;
+      text-align: right;
+    }
+
+    /* Step Pills */
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(10, 18px);
+      gap: 3px;
+    }
+
+    .step-pill {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .step-done { background: var(--green-soft); color: var(--green); border-color: rgba(31,157,85,0.25); }
+    .step-wip { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.25); }
+    .step-todo { background: var(--gray-soft); color: var(--text-muted); }
+
+    .step-chart-scroll {
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* Board / Kanban View */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(250px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    @media (max-width: 1100px) {
+      .board-grid { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .board-grid { grid-template-columns: 1fr; }
+    }
+
+    .board-col {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 300px;
+    }
+
+    .board-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .board-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Drawer / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(560px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-section {
+      margin-bottom: 22px;
+    }
+
+    .drawer-section h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .meta-box label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-box span, .meta-box select {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+
+    .checklist-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checklist-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-note-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      line-height: 1.4;
+      resize: vertical;
+      min-height: 30px;
+      outline: none;
+    }
+
+    .step-note-input:focus {
+      border-color: var(--accent);
+    }
+
+    .step-note-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .step-date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .step-date-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .step-date-input {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .step-date-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Rich Text Editor */
+    .rte-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .rte-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .rte-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 4px 6px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rte-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .rte-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .rte-editor {
+      padding: 8px 10px;
+      min-height: 54px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      outline: none;
+      word-break: break-word;
+    }
+
+    .rte-editor.rte-compact {
+      min-height: 36px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+    }
+
+    .rte-editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .rte-editor ul, .rte-editor ol,
+    .rich-content ul, .rich-content ol {
+      padding-left: 20px;
+      margin: 4px 0;
+    }
+
+    .rte-editor a, .rich-content a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .rich-content p {
+      margin-bottom: 4px;
+    }
+
+    .rich-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .checklist-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .blocker-box {
+      background: var(--red-soft);
+      border: 1px solid rgba(217, 48, 37, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Center Modal for Add App */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(500px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Stakeholder Single-App Space */
+    .preview-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 113, 227, 0.25);
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .stakeholder-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .stakeholder-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .phase-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .phase-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .phase-step {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+    }
+
+    .phase-step.done {
+      background: var(--green-soft);
+      border-color: rgba(31, 157, 85, 0.3);
+    }
+
+    .phase-step.current {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .phase-step-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .phase-step.done .phase-step-num { color: var(--green); }
+    .phase-step.current .phase-step-num { color: var(--accent); }
+
+    .phase-step-title {
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .stakeholder-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .stakeholder-two-col { grid-template-columns: 1fr; }
+    }
+
+    .step-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      margin-bottom: 7px;
+      font-size: 13px;
+    }
+
+    .step-status-row:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1 id="headerTitle">Application Support Onboarding Dashboard</h1>
+        <p id="lastUpdatedLabel">Stakeholder Readiness Tracker &bull; As of Dec 4, 2026</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="themeToggleBtn" title="Toggle Light/Dark Mode">Theme</button>
+        <button class="btn portfolio-only" id="openShareModalBtn" title="Share a single-application view with stakeholders">Share View</button>
+        <button class="btn portfolio-only" id="exportCsvBtn">Export CSV</button>
+        <button class="btn portfolio-only" id="resetDataBtn" title="Restore sample dataset">Reset Demo</button>
+        <button class="btn btn-primary portfolio-only" id="addAppBtn">+ Add Application</button>
+      </div>
+    </header>
+
+    <div id="portfolioSpace">
+      <!-- KPI Strip -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- Analytics Row -->
+      <section class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Onboarding Stage Pipeline</div>
+              <div class="card-subtitle">Applications by current lifecycle phase</div>
+            </div>
+          </div>
+          <div id="stageChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Completion by Onboarding Step</div>
+              <div class="card-subtitle">Completion rate across all 20 onboarding steps</div>
+            </div>
+          </div>
+          <div id="stepChart" class="step-chart-scroll"></div>
+        </div>
+      </section>
+
+      <!-- Filter & View Controls -->
+      <section class="controls-bar">
+        <div class="filters-left">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search app, domain, owner, or support lead..." />
+          <select class="select-input" id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="On Track">On Track</option>
+            <option value="Delayed">Delayed</option>
+            <option value="Blocked">Blocked</option>
+            <option value="Paused">Paused</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select class="select-input" id="stageFilter">
+            <option value="ALL">All Stages</option>
+            <option value="Intake & Discovery">Intake &amp; Discovery</option>
+            <option value="Workflow Design & Infrastructure Setup">Workflow Design &amp; Infrastructure Setup</option>
+            <option value="Knowledge Transfer & Access Provisioning">Knowledge Transfer &amp; Access Provisioning</option>
+            <option value="Go-Live Preparation & Training">Go-Live Preparation &amp; Training</option>
+            <option value="Launch and Hypercare">Launch and Hypercare</option>
+            <option value="Steady-State Operations">Steady-State Operations</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button id="tableViewBtn" class="active">Table</button>
+          <button id="boardViewBtn">Board</button>
+        </div>
+      </section>
+
+      <!-- Main Content Area -->
+      <section id="mainContent"></section>
+    </div>
+
+    <!-- Single-App Stakeholder Space -->
+    <div id="stakeholderSpace" style="display:none;"></div>
+  </div>
+
+  <!-- Detail Drawer -->
+  <div class="backdrop" id="drawerBackdrop">
+    <aside class="drawer" id="detailDrawer">
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 id="drawerTitle" style="font-size:18px;font-weight:700;">App Name</h2>
+            <span id="drawerStatusBadge" class="badge"></span>
+          </div>
+          <p id="drawerSubtitle" style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" id="drawerShareBtn">Share View</button>
+          <button class="btn btn-sm" id="closeDrawerBtn">Close</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Share Stakeholder View Modal -->
+  <div class="modal-backdrop" id="shareModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:16px;font-weight:700;">Share Single-Application View</h3>
+        <button class="btn btn-sm" id="closeShareModalBtn">Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
+          Generate a focused view for stakeholders that shows <strong>only their application</strong>—hiding all other portfolio applications.
+        </p>
+        <div class="form-field">
+          <label>Select Application</label>
+          <select id="shareAppSelect"></select>
+        </div>
+        <div class="form-field">
+          <label>Scoped Link (for hosted / shared URL)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="shareUrlInput" readonly />
+            <button type="button" class="btn" id="copyShareUrlBtn" style="white-space:nowrap;">Copy Link</button>
+          </div>
+        </div>
+        <div class="meta-box" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+          <strong>Sharing via Slack or Email?</strong> Use <em>Download Standalone HTML</em> below—it creates a self-contained file containing <strong>only</strong> the selected application's data (no other portfolio apps are included in the file).
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn" id="previewStakeholderBtn">Preview View</button>
+        <button type="button" class="btn btn-primary" id="downloadStakeholderBtn">Download Standalone HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Application Modal -->
+  <div class="modal-backdrop" id="addModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:16px;font-weight:700;">Add Application to Onboarding</h3>
+        <button class="btn btn-sm" id="closeAddModalBtn">Close</button>
+      </div>
+      <form id="addAppForm">
+        <div class="modal-body">
+          <div class="form-field">
+            <label>Application Name *</label>
+            <input type="text" id="newAppName" required placeholder="e.g., Partner Billing Gateway" />
+          </div>
+          <div class="form-field">
+            <label>Business Domain / Team *</label>
+            <input type="text" id="newAppDomain" required placeholder="e.g., Finance & Commerce" />
+          </div>
+          <div class="form-field">
+            <label>Status Date *</label>
+            <input type="date" id="newAppDate" required value="2027-01-15" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-field">
+              <label>Application Owner</label>
+              <input type="text" id="newAppOwner" placeholder="e.g., Maya Lin" />
+            </div>
+            <div class="form-field">
+              <label>Support Lead</label>
+              <input type="text" id="newAppLead" placeholder="e.g., Jordan Patel" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Initial Status</label>
+            <select id="newAppStatus">
+              <option value="On Track">On Track</option>
+              <option value="Delayed">Delayed</option>
+              <option value="Blocked">Blocked</option>
+              <option value="Paused">Paused</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Blockers / Notes (optional)</label>
+            <div class="rte-wrap" style="margin-top:0;">
+              <div class="rte-toolbar">
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('bold', 'newAppBlocker')" title="Bold"><strong>B</strong></button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('italic', 'newAppBlocker')" title="Italic"><em>I</em></button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('underline', 'newAppBlocker')" title="Underline"><u>U</u></button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', 'newAppBlocker')" title="Bullet List">&bull; List</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertOrderedList', 'newAppBlocker')" title="Numbered List">1. List</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichLink('newAppBlocker')" title="Insert Link">Link</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearFormat('newAppBlocker')" title="Clear Formatting">Clear Format</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearAll('newAppBlocker')" title="Clear Text">Clear</button>
+              </div>
+              <div id="newAppBlocker" class="rte-editor rte-compact" contenteditable="true" data-placeholder="Any known risks, dependencies, or notes..."></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelAddBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STEP_DEFS = [
+      { key: "step1", num: 1, title: "Kick Off Call" },
+      { key: "step2", num: 2, title: "Questionnaire Review" },
+      { key: "step3", num: 3, title: "Application Demos" },
+      { key: "step4", num: 4, title: "Questionnaire Analysis" },
+      { key: "step5", num: 5, title: "Miro Board Workflow" },
+      { key: "step6", num: 6, title: "Build Zendesk Form" },
+      { key: "step7", num: 7, title: "Support Slack Channel Setup" },
+      { key: "step8", num: 8, title: "Review Application SOPs & Documentation" },
+      { key: "step9", num: 9, title: "Grant Application Environment Access to Help Desk" },
+      { key: "step10", num: 10, title: "Application Support Technical Profile Build Confirmation" },
+      { key: "step11", num: 11, title: "Determine Support Transition Go-Live Date" },
+      { key: "step12", num: 12, title: "Zendesk Training (if needed)" },
+      { key: "step13", num: 13, title: "Update In-App Support Workflow for End Users" },
+      { key: "step14", num: 14, title: "Review End User Communication Plan" },
+      { key: "step15", num: 15, title: "Help Desk Application Training Sessions" },
+      { key: "step16", num: 16, title: "Final Support Review" },
+      { key: "step17", num: 17, title: "Support Launch" },
+      { key: "step18", num: 18, title: "Support Hypercare Period" },
+      { key: "step19", num: 19, title: "Monthly Support Check-In Meeting Creation" },
+      { key: "step20", num: 20, title: "Hypercare Ends / Monthly Stakeholder Check-Ins Begin" }
+    ];
+
+    function makeSteps(completedCount) {
+      const obj = {};
+      STEP_DEFS.forEach((s, idx) => {
+        obj[s.key] = idx < completedCount;
+      });
+      return obj;
+    }
+
+    const STAGES = [
+      "Intake & Discovery",
+      "Workflow Design & Infrastructure Setup",
+      "Knowledge Transfer & Access Provisioning",
+      "Go-Live Preparation & Training",
+      "Launch and Hypercare",
+      "Steady-State Operations"
+    ];
+
+    const DEFAULT_APPS = [
+      {
+        id: "app-1",
+        name: "AMITY",
+        domain: "Application Support Onboarding",
+        stage: "Go-Live Preparation & Training",
+        status: "On Track",
+        targetDate: "2026-12-18",
+        appOwner: "TBD",
+        supportLead: "TBD",
+        steps: makeSteps(12),
+        blocker: "",
+        notes: "Steps 1–12 completed. In-app support workflow update and end user communication plan in progress."
+      },
+      {
+        id: "app-2",
+        name: "Apple Ticketing Tool",
+        domain: "Application Support Onboarding",
+        stage: "Knowledge Transfer & Access Provisioning",
+        status: "On Track",
+        targetDate: "2026-12-29",
+        appOwner: "TBD",
+        supportLead: "TBD",
+        steps: makeSteps(8),
+        blocker: "",
+        notes: "Kick off, questionnaire, demos, Zendesk form, Slack channel, and SOP review completed. Environment access next."
+      },
+      {
+        id: "app-3",
+        name: "Cudos",
+        domain: "Application Support Onboarding",
+        stage: "Intake & Discovery",
+        status: "On Track",
+        targetDate: "2027-01-15",
+        appOwner: "TBD",
+        supportLead: "TBD",
+        steps: makeSteps(3),
+        blocker: "",
+        notes: "Kick off call, questionnaire review, and application demos completed. Questionnaire analysis underway."
+      },
+      {
+        id: "app-4",
+        name: "Kroma",
+        domain: "Application Support Onboarding",
+        stage: "Launch and Hypercare",
+        status: "On Track",
+        targetDate: "2026-12-11",
+        appOwner: "TBD",
+        supportLead: "TBD",
+        steps: makeSteps(18),
+        blocker: "",
+        notes: "Support launched and currently in Hypercare period. Monthly stakeholder check-in setup next."
+      },
+      {
+        id: "app-5",
+        name: "Watchlist",
+        domain: "Application Support Onboarding",
+        stage: "Workflow Design & Infrastructure Setup",
+        status: "Delayed",
+        targetDate: "2027-01-08",
+        appOwner: "TBD",
+        supportLead: "TBD",
+        steps: makeSteps(6),
+        blocker: "Pending Slack channel setup and Help Desk environment access provisioning.",
+        notes: "Zendesk form built; awaiting SOPs & environment access to proceed."
+      }
+    ];
+
+    const STORAGE_KEY = "app_support_onboarding_v6";
+    const THEME_KEY = "app_support_theme_v1";
+
+    let apps = loadApps();
+    let currentView = "table";
+    let sortField = "targetDate";
+    let sortAsc = true;
+    let selectedAppId = null;
+
+    function loadApps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_APPS));
+    }
+
+    function saveApps() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+      } catch (e) {}
+    }
+
+    function calcProgress(app) {
+      const total = STEP_DEFS.length;
+      const done = STEP_DEFS.filter(s => app.steps && app.steps[s.key]).length;
+      return Math.round((done / total) * 100);
+    }
+
+    function statusBadgeClass(status) {
+      switch (status) {
+        case "On Track": return "badge-blue";
+        case "Completed": return "badge-green";
+        case "Delayed": return "badge-amber";
+        case "Blocked": return "badge-red";
+        case "Paused": return "badge-gray";
+        default: return "badge-gray";
+      }
+    }
+
+    function progressColor(pct, status) {
+      if (status === "Blocked") return "var(--red)";
+      if (status === "Delayed") return "var(--amber)";
+      if (status === "Paused") return "var(--text-muted)";
+      if (pct === 100 || status === "Completed") return "var(--green)";
+      return "var(--accent)";
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getFilteredApps() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const stage = document.getElementById("stageFilter").value;
+
+      return apps
+        .filter(a => {
+          if (status !== "ALL" && a.status !== status) return false;
+          if (stage !== "ALL" && a.stage !== stage) return false;
+          if (q) {
+            const hay = `${a.name} ${a.domain} ${a.appOwner} ${a.supportLead} ${a.stage}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          let va = a[sortField], vb = b[sortField];
+          if (sortField === "progress") {
+            va = calcProgress(a);
+            vb = calcProgress(b);
+          }
+          if (va < vb) return sortAsc ? -1 : 1;
+          if (va > vb) return sortAsc ? 1 : -1;
+          return 0;
+        });
+    }
+
+    function renderKPIs() {
+      const total = apps.length;
+      const completed = apps.filter(a => a.status === "Completed").length;
+      const onTrack = apps.filter(a => a.status === "On Track").length;
+      const delayedOrBlocked = apps.filter(a => a.status === "Delayed" || a.status === "Blocked").length;
+      const blocked = apps.filter(a => a.status === "Blocked").length;
+      const avgPct = total ? Math.round(apps.reduce((s, a) => s + calcProgress(a), 0) / total) : 0;
+
+      const kpis = [
+        { label: "Total Applications", value: total, sub: `${total - completed} active in pipeline`, dot: "var(--accent)" },
+        { label: "On Track", value: onTrack, sub: "Meeting target handover dates", dot: "var(--accent)" },
+        { label: "Delayed / Blocked", value: delayedOrBlocked, sub: `${blocked} blocked requiring escalation`, dot: "var(--red)" },
+        { label: "Avg. Step Readiness", value: `${avgPct}%`, sub: `Across ${STEP_DEFS.length} onboarding steps`, dot: "var(--purple)" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>${k.label}</span>
+            <span class="dot" style="background:${k.dot}"></span>
+          </div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderCharts() {
+      // Stage Pipeline
+      const maxStage = Math.max(1, ...STAGES.map(s => apps.filter(a => a.stage === s).length));
+      const stageColors = ["var(--text-muted)", "var(--accent)", "var(--purple)", "var(--accent)", "var(--amber)", "var(--green)"];
+      document.getElementById("stageChart").innerHTML = STAGES.map((stage, i) => {
+        const count = apps.filter(a => a.stage === stage).length;
+        const pct = Math.round((count / Math.max(1, apps.length)) * 100);
+        const width = Math.round((count / maxStage) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label" title="${stage}">${stage}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${width}%;background:${stageColors[i]}"></div>
+            </div>
+            <div class="bar-count">${count}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Completion by Onboarding Step
+      document.getElementById("stepChart").innerHTML = STEP_DEFS.map(s => {
+        const done = apps.filter(a => a.steps && a.steps[s.key]).length;
+        const pct = apps.length ? Math.round((done / apps.length) * 100) : 0;
+        const color = pct >= 75 ? "var(--green)" : pct >= 45 ? "var(--accent)" : "var(--amber)";
+        return `
+          <div class="bar-row">
+            <div class="bar-label" title="Step ${s.num}: ${escapeHtml(s.title)}">${s.num}. ${escapeHtml(s.title)}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
+            </div>
+            <div class="bar-count">${pct}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMainContent() {
+      const filtered = getFilteredApps();
+      const container = document.getElementById("mainContent");
+
+      if (currentView === "table") {
+        if (!filtered.length) {
+          container.innerHTML = `<div class="card empty-state">No applications match the current filters.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th onclick="setSort('name')">Application</th>
+                  <th onclick="setSort('stage')">Stage</th>
+                  <th onclick="setSort('progress')">Readiness</th>
+                  <th>Steps (1–20)</th>
+                  <th onclick="setSort('targetDate')">Status Date</th>
+                  <th>Owners</th>
+                  <th onclick="setSort('status')">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(a => {
+                  const pct = calcProgress(a);
+                  return `
+                    <tr onclick="openDrawer('${a.id}')">
+                      <td>
+                        <div class="app-cell-name">${escapeHtml(a.name)}</div>
+                        <div class="app-cell-domain">${escapeHtml(a.domain)}</div>
+                      </td>
+                      <td>${escapeHtml(a.stage)}</td>
+                      <td>
+                        <div class="progress-cell">
+                          <div class="progress-track">
+                            <div class="progress-fill" style="width:${pct}%;background:${progressColor(pct, a.status)}"></div>
+                          </div>
+                          <span class="progress-pct">${pct}%</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="step-pills">
+                          ${STEP_DEFS.map(s => `
+                            <span class="step-pill ${a.steps && a.steps[s.key] ? 'step-done' : 'step-todo'}" title="Step ${s.num}: ${escapeHtml(s.title)} (${a.steps && a.steps[s.key] ? 'Complete' : 'Pending'})">${s.num}</span>
+                          `).join("")}
+                        </div>
+                      </td>
+                      <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${formatDate(a.targetDate)}</td>
+                      <td>
+                        <div style="font-size:12.5px;"><strong>Sup:</strong> ${escapeHtml(a.supportLead || "TBD")}</div>
+                        <div style="font-size:11.5px;color:var(--text-secondary);"><strong>App:</strong> ${escapeHtml(a.appOwner || "TBD")}</div>
+                      </td>
+                      <td><span class="badge ${statusBadgeClass(a.status)}">${a.status}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const cols = STAGES.map(s => ({ title: s, stages: [s] }));
+        container.innerHTML = `
+          <div class="board-grid">
+            ${cols.map(col => {
+              const items = filtered.filter(a => col.stages.includes(a.stage));
+              return `
+                <div class="board-col">
+                  <div class="board-col-header">
+                    <span>${col.title}</span>
+                    <span class="badge badge-gray">${items.length}</span>
+                  </div>
+                  ${items.length ? items.map(a => {
+                    const pct = calcProgress(a);
+                    return `
+                      <div class="board-card" onclick="openDrawer('${a.id}')">
+                        <div style="margin-bottom:6px;">
+                          <div style="font-weight:600;font-size:13.5px;">${escapeHtml(a.name)}</div>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">${escapeHtml(a.domain)} &bull; ${formatDate(a.targetDate)}</div>
+                        <div class="progress-cell" style="margin-bottom:10px;">
+                          <div class="progress-track">
+                            <div class="progress-fill" style="width:${pct}%;background:${progressColor(pct, a.status)}"></div>
+                          </div>
+                          <span class="progress-pct">${pct}%</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                          <span style="font-size:11.5px;color:var(--text-secondary);">Lead: ${escapeHtml(a.supportLead || "TBD")}</span>
+                          <span class="badge ${statusBadgeClass(a.status)}">${a.status}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join("") : `<div class="empty-state" style="padding:24px 8px;font-size:12px;">No apps in this phase</div>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function openDrawer(id) {
+      selectedAppId = id;
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+
+      document.getElementById("drawerTitle").textContent = app.name;
+      const badge = document.getElementById("drawerStatusBadge");
+      badge.textContent = app.status;
+      badge.className = `badge ${statusBadgeClass(app.status)}`;
+      document.getElementById("drawerSubtitle").textContent = `${app.domain} • ${calcProgress(app)}% Onboarding Complete`;
+
+      document.getElementById("drawerBody").innerHTML = `
+        <div class="drawer-section">
+          <h4>Active Blocker / Risk</h4>
+          ${renderRichEditor({
+            id: `rte-blocker-${app.id}`,
+            value: app.blocker || "",
+            placeholder: "Document any active blockers or risks...",
+            compact: true,
+            onInput: `updateAppRichField('${app.id}', 'blocker', this.innerHTML)`
+          })}
+        </div>
+
+        <div class="drawer-section">
+          <h4>Handover Metadata</h4>
+          <div class="meta-grid">
+            <div class="meta-box">
+              <label>Current Stage</label>
+              <select onchange="updateAppField('${app.id}', 'stage', this.value)" style="width:100%;background:transparent;border:none;outline:none;padding:0;cursor:pointer;">
+                ${STAGES.map(s => `<option value="${s}" ${app.stage === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+            <div class="meta-box">
+              <label>Health Status</label>
+              <select onchange="updateAppField('${app.id}', 'status', this.value)" style="width:100%;background:transparent;border:none;outline:none;padding:0;cursor:pointer;">
+                ${["On Track", "Delayed", "Blocked", "Paused", "Completed"].map(s => `<option value="${s}" ${app.status === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+            <div class="meta-box">
+              <label>Support Lead</label>
+              <input type="text" value="${escapeHtml(app.supportLead === "TBD" ? "" : (app.supportLead || ""))}" placeholder="Enter support lead..." oninput="updateAppFieldQuiet('${app.id}', 'supportLead', this.value)" style="width:100%;background:transparent;border:none;outline:none;padding:0;font-size:13px;font-weight:500;color:var(--text);font-family:inherit;" />
+            </div>
+            <div class="meta-box">
+              <label>Application Owner</label>
+              <input type="text" value="${escapeHtml(app.appOwner === "TBD" ? "" : (app.appOwner || ""))}" placeholder="Enter application owner..." oninput="updateAppFieldQuiet('${app.id}', 'appOwner', this.value)" style="width:100%;background:transparent;border:none;outline:none;padding:0;font-size:13px;font-weight:500;color:var(--text);font-family:inherit;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Onboarding Steps Checklist</h4>
+          ${STEP_DEFS.map(s => {
+            const stepNote = (app.stepNotes && app.stepNotes[s.key]) || "";
+            const stepDate = (app.stepDates && app.stepDates[s.key]) || "";
+            return `
+              <div class="checklist-item">
+                <div class="checklist-body">
+                  <label class="checklist-toggle">
+                    <input type="checkbox" ${app.steps && app.steps[s.key] ? "checked" : ""} onchange="toggleStep('${app.id}', '${s.key}', this.checked)" />
+                    <div class="checklist-title">Step ${s.num}: ${escapeHtml(s.title)}</div>
+                  </label>
+                  <div class="step-date-row">
+                    <span class="step-date-label">Activity Date</span>
+                    <input type="date" class="step-date-input" value="${escapeHtml(stepDate)}" onchange="updateStepDate('${app.id}', '${s.key}', this.value)" />
+                  </div>
+                  ${renderRichEditor({
+                    id: `rte-step-${app.id}-${s.key}`,
+                    value: stepNote,
+                    placeholder: "Add step note...",
+                    compact: true,
+                    onInput: `updateStepNote('${app.id}', '${s.key}', this.innerHTML)`
+                  })}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="drawer-section">
+          <h4>Stakeholder Notes</h4>
+          ${renderRichEditor({
+            id: `rte-notes-${app.id}`,
+            value: app.notes || "",
+            placeholder: "Add stakeholder notes...",
+            compact: false,
+            onInput: `updateAppRichField('${app.id}', 'notes', this.innerHTML)`
+          })}
+        </div>
+      `;
+
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function toggleStep(appId, stepKey, checked) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      if (!app.steps) app.steps = makeSteps(0);
+      app.steps[stepKey] = checked;
+      if (calcProgress(app) === 100 && app.status !== "Completed") {
+        app.status = "Completed";
+        app.stage = "Steady-State Operations";
+      }
+      saveApps();
+      renderAll();
+      openDrawer(appId);
+    }
+
+    function updateAppField(appId, field, value) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      app[field] = value;
+      saveApps();
+      renderAll();
+      openDrawer(appId);
+    }
+
+    function updateAppFieldQuiet(appId, field, value) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      app[field] = value.trim() || "TBD";
+      saveApps();
+      renderAll();
+    }
+
+    function sanitizeRichHtml(html) {
+      if (!html) return "";
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const allowed = new Set(["B", "STRONG", "I", "EM", "U", "UL", "OL", "LI", "P", "BR", "DIV", "SPAN", "A"]);
+      const walk = (node) => {
+        Array.from(node.childNodes).forEach(child => {
+          if (child.nodeType === 1) {
+            if (!allowed.has(child.tagName)) {
+              child.replaceWith(document.createTextNode(child.textContent || ""));
+              return;
+            }
+            Array.from(child.attributes).forEach(attr => {
+              if (child.tagName === "A" && attr.name === "href" && /^https?:|^mailto:/i.test(attr.value)) {
+                child.setAttribute("target", "_blank");
+                child.setAttribute("rel", "noopener noreferrer");
+              } else if (!(child.tagName === "A" && (attr.name === "target" || attr.name === "rel"))) {
+                child.removeAttribute(attr.name);
+              }
+            });
+            walk(child);
+          }
+        });
+      };
+      walk(tpl.content);
+      return tpl.innerHTML;
+    }
+
+    function stripHtml(html) {
+      if (!html) return "";
+      const div = document.createElement("div");
+      div.innerHTML = html;
+      return (div.textContent || div.innerText || "").trim();
+    }
+
+    function renderRichEditor({ id, value, placeholder, compact, onInput }) {
+      const safeVal = sanitizeRichHtml(value || "");
+      return `
+        <div class="rte-wrap">
+          <div class="rte-toolbar">
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('bold', '${id}')" title="Bold"><strong>B</strong></button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('italic', '${id}')" title="Italic"><em>I</em></button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('underline', '${id}')" title="Underline"><u>U</u></button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', '${id}')" title="Bullet List">&bull; List</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertOrderedList', '${id}')" title="Numbered List">1. List</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichLink('${id}')" title="Insert Link">Link</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearFormat('${id}')" title="Clear Formatting">Clear Format</button>
+            <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearAll('${id}')" title="Clear Text">Clear</button>
+          </div>
+          <div id="${id}" class="rte-editor ${compact ? "rte-compact" : ""}" contenteditable="true" data-placeholder="${escapeHtml(placeholder || "")}" oninput="${onInput}">${safeVal}</div>
+        </div>
+      `;
+    }
+
+    function execRichCmd(cmd, editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.focus();
+      document.execCommand(cmd, false, null);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function execRichLink(editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      const url = prompt("Enter URL (https://...):");
+      if (!url) return;
+      el.focus();
+      document.execCommand("createLink", false, url);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function execRichClearFormat(editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.focus();
+      const sel = window.getSelection();
+      const hasSelectionInEl = sel && !sel.isCollapsed && sel.rangeCount > 0 && el.contains(sel.anchorNode);
+
+      if (hasSelectionInEl) {
+        document.execCommand("removeFormat", false, null);
+        document.execCommand("unlink", false, null);
+        const anchorEl = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        if (anchorEl && anchorEl.closest("ul")) {
+          document.execCommand("insertUnorderedList", false, null);
+        } else if (anchorEl && anchorEl.closest("ol")) {
+          document.execCommand("insertOrderedList", false, null);
+        }
+      } else {
+        const plain = (el.innerText || "").replace(/\r\n/g, "\n").trimEnd();
+        el.innerHTML = plain ? escapeHtml(plain).replace(/\n/g, "<br>") : "";
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        document.execCommand("removeFormat", false, null);
+      }
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function execRichClearAll(editorId) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.innerHTML = "";
+      el.focus();
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function updateAppRichField(appId, field, htmlValue) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      const clean = sanitizeRichHtml(htmlValue);
+      app[field] = stripHtml(clean) ? clean : "";
+      saveApps();
+    }
+
+    function updateStepNote(appId, stepKey, value) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      if (!app.stepNotes) app.stepNotes = {};
+      const clean = sanitizeRichHtml(value);
+      app.stepNotes[stepKey] = stripHtml(clean) ? clean : "";
+      saveApps();
+    }
+
+    function updateStepDate(appId, stepKey, value) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      if (!app.stepDates) app.stepDates = {};
+      app.stepDates[stepKey] = value;
+      saveApps();
+    }
+
+    function setSort(field) {
+      if (sortField === field) {
+        sortAsc = !sortAsc;
+      } else {
+        sortField = field;
+        sortAsc = true;
+      }
+      renderMainContent();
+    }
+
+    function exportCsv() {
+      const headers = ["Name", "Domain", "Stage", "Status", "Readiness %", "Status Date", "Support Lead", "Application Owner", "Blocker"];
+      const rows = apps.map(a => [
+        a.name, a.domain, a.stage, a.status, calcProgress(a), a.targetDate, a.supportLead, a.appOwner, stripHtml(a.blocker || "")
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "app-support-onboarding-status.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderCharts();
+      renderMainContent();
+    }
+
+    function slugifyApp(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function findAppByParam(param) {
+      if (!param) return null;
+      const needle = decodeURIComponent(param).trim().toLowerCase();
+      return apps.find(a =>
+        a.id.toLowerCase() === needle ||
+        a.name.toLowerCase() === needle ||
+        slugifyApp(a.name) === needle
+      ) || null;
+    }
+
+    function buildStakeholderInnerHtml(app, isPreview) {
+      const pct = calcProgress(app);
+      const completedSteps = STEP_DEFS.filter(s => app.steps && app.steps[s.key]).length;
+      const currentStageIdx = Math.max(0, STAGES.indexOf(app.stage));
+
+      return `
+        ${isPreview ? `
+          <div class="preview-banner">
+            <div>
+              <strong>Stakeholder Preview Mode:</strong> Viewing <strong>${escapeHtml(app.name)}</strong> only. Stakeholders using a shared link or standalone export will not see other portfolio apps or this banner.
+            </div>
+            <button class="btn btn-sm" onclick="exitStakeholderPreview()">Exit Preview</button>
+          </div>
+        ` : ""}
+
+        <section class="stakeholder-kpis">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Health Status</span></div>
+            <div style="margin-top:10px;"><span class="badge ${statusBadgeClass(app.status)}" style="font-size:13px;padding:5px 12px;">${escapeHtml(app.status)}</span></div>
+            <div class="kpi-sub" style="margin-top:8px;">Current onboarding status</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Step Readiness</span></div>
+            <div class="kpi-value">${pct}%</div>
+            <div class="kpi-sub">${completedSteps} of ${STEP_DEFS.length} steps complete</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Status Date</span></div>
+            <div class="kpi-value" style="font-size:22px;">${formatDate(app.targetDate)}</div>
+            <div class="kpi-sub">Last updated status date</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Current Lifecycle Phase</span></div>
+            <div style="font-size:15px;font-weight:700;margin-top:8px;line-height:1.3;">${escapeHtml(app.stage)}</div>
+            <div class="kpi-sub">Phase ${currentStageIdx + 1} of ${STAGES.length}</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Onboarding Lifecycle Progress</div>
+              <div class="card-subtitle">Where ${escapeHtml(app.name)} stands across the 6 onboarding phases</div>
+            </div>
+          </div>
+          <div class="phase-stepper">
+            ${STAGES.map((stage, idx) => {
+              const cls = idx < currentStageIdx ? "done" : idx === currentStageIdx ? "current" : "";
+              const label = idx < currentStageIdx ? "Complete" : idx === currentStageIdx ? "Current" : "Upcoming";
+              return `
+                <div class="phase-step ${cls}">
+                  <div class="phase-step-num">Phase ${idx + 1} &bull; ${label}</div>
+                  <div class="phase-step-title">${escapeHtml(stage)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <section class="stakeholder-two-col">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${stripHtml(app.blocker) ? `
+              <div class="card">
+                <div class="card-header" style="margin-bottom:10px;">
+                  <div class="card-title" style="color:var(--red);">Active Blocker / Risk</div>
+                </div>
+                <div class="blocker-box rich-content">${sanitizeRichHtml(app.blocker)}</div>
+              </div>
+            ` : ""}
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Ownership &amp; Contacts</div>
+              </div>
+              <div class="meta-grid">
+                <div class="meta-box">
+                  <label>Application</label>
+                  <span>${escapeHtml(app.name)}</span>
+                </div>
+                <div class="meta-box">
+                  <label>Domain</label>
+                  <span>${escapeHtml(app.domain)}</span>
+                </div>
+                <div class="meta-box">
+                  <label>Support Lead</label>
+                  <span>${escapeHtml(app.supportLead || "TBD")}</span>
+                </div>
+                <div class="meta-box">
+                  <label>Application Owner</label>
+                  <span>${escapeHtml(app.appOwner || "TBD")}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Stakeholder Notes</div>
+              </div>
+              <div class="meta-box rich-content" style="font-size:13px;line-height:1.55;">
+                ${stripHtml(app.notes) ? sanitizeRichHtml(app.notes) : "No notes recorded yet."}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Onboarding Steps (${completedSteps}/${STEP_DEFS.length})</div>
+                <div class="card-subtitle">Status of each onboarding milestone for ${escapeHtml(app.name)}</div>
+              </div>
+            </div>
+            <div>
+              ${STEP_DEFS.map(s => {
+                const done = !!(app.steps && app.steps[s.key]);
+                const stepNoteRaw = (app.stepNotes && app.stepNotes[s.key]) || "";
+                const hasNote = !!stripHtml(stepNoteRaw);
+                const stepDate = (app.stepDates && app.stepDates[s.key]) || "";
+                return `
+                  <div class="step-status-row" style="align-items:flex-start;">
+                    <div style="flex:1;min-width:0;">
+                      <div><strong>Step ${s.num}:</strong> ${escapeHtml(s.title)}</div>
+                      ${stepDate ? `<div class="step-note-preview"><strong>Activity Date:</strong> ${formatDate(stepDate)}</div>` : ""}
+                      ${hasNote ? `<div class="step-note-preview rich-content">${sanitizeRichHtml(stepNoteRaw)}</div>` : ""}
+                    </div>
+                    <span class="badge ${done ? "badge-green" : "badge-gray"}">${done ? "Complete" : "Pending"}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function enterStakeholderView(app, isPreview) {
+      document.getElementById("portfolioSpace").style.display = "none";
+      document.getElementById("stakeholderSpace").style.display = "block";
+      document.querySelectorAll(".portfolio-only").forEach(el => {
+        el.style.display = "none";
+      });
+      document.getElementById("headerTitle").textContent = `${app.name} — Onboarding Status`;
+      document.getElementById("lastUpdatedLabel").textContent = `Application Support Onboarding • As of Dec 4, 2026`;
+      document.getElementById("stakeholderSpace").innerHTML = buildStakeholderInnerHtml(app, isPreview);
+    }
+
+    function exitStakeholderPreview() {
+      document.getElementById("stakeholderSpace").style.display = "none";
+      document.getElementById("portfolioSpace").style.display = "block";
+      document.querySelectorAll(".portfolio-only").forEach(el => {
+        el.style.display = "";
+      });
+      document.getElementById("headerTitle").textContent = "Application Support Onboarding Dashboard";
+      document.getElementById("lastUpdatedLabel").textContent = "Stakeholder Readiness Tracker • As of Dec 4, 2026";
+    }
+
+    function getScopedUrl(app) {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?app=${encodeURIComponent(slugifyApp(app.name))}`;
+    }
+
+    function updateShareUrl() {
+      const appId = document.getElementById("shareAppSelect").value;
+      const app = apps.find(a => a.id === appId);
+      document.getElementById("shareUrlInput").value = app ? getScopedUrl(app) : "";
+      document.getElementById("copyShareUrlBtn").textContent = "Copy Link";
+    }
+
+    function openShareModal(preselectAppId) {
+      const select = document.getElementById("shareAppSelect");
+      select.innerHTML = apps.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join("");
+      if (preselectAppId && apps.some(a => a.id === preselectAppId)) {
+        select.value = preselectAppId;
+      }
+      updateShareUrl();
+      document.getElementById("shareModalBackdrop").classList.add("open");
+    }
+
+    function downloadStakeholderHtml(appId) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      const styles = document.querySelector("style").innerHTML;
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+      const innerHtml = buildStakeholderInnerHtml(app, false);
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="en" data-theme="${currentTheme}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(app.name)} — Onboarding Status</title>
+  <style>${styles}</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <h1>${escapeHtml(app.name)} — Onboarding Status</h1>
+        <p>Application Support Onboarding &bull; As of Dec 4, 2026</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="themeToggleBtn">${currentTheme === "dark" ? "Light Mode" : "Dark Mode"}</button>
+      </div>
+    </header>
+    <div>${innerHtml}</div>
+  </div>
+  <script>
+    const btn = document.getElementById("themeToggleBtn");
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      btn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    });
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${slugifyApp(app.name)}-onboarding-status.html`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", renderMainContent);
+    document.getElementById("statusFilter").addEventListener("change", renderMainContent);
+    document.getElementById("stageFilter").addEventListener("change", renderMainContent);
+
+    document.getElementById("tableViewBtn").addEventListener("click", () => {
+      currentView = "table";
+      document.getElementById("tableViewBtn").classList.add("active");
+      document.getElementById("boardViewBtn").classList.remove("active");
+      renderMainContent();
+    });
+
+    document.getElementById("boardViewBtn").addEventListener("click", () => {
+      currentView = "board";
+      document.getElementById("boardViewBtn").classList.add("active");
+      document.getElementById("tableViewBtn").classList.remove("active");
+      renderMainContent();
+    });
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("drawerShareBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      openShareModal(selectedAppId);
+    });
+
+    document.getElementById("openShareModalBtn").addEventListener("click", () => openShareModal());
+    document.getElementById("closeShareModalBtn").addEventListener("click", () => {
+      document.getElementById("shareModalBackdrop").classList.remove("open");
+    });
+    document.getElementById("shareAppSelect").addEventListener("change", updateShareUrl);
+
+    document.getElementById("copyShareUrlBtn").addEventListener("click", () => {
+      const input = document.getElementById("shareUrlInput");
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => {});
+      } else {
+        document.execCommand("copy");
+      }
+      document.getElementById("copyShareUrlBtn").textContent = "Copied!";
+    });
+
+    document.getElementById("previewStakeholderBtn").addEventListener("click", () => {
+      const appId = document.getElementById("shareAppSelect").value;
+      const app = apps.find(a => a.id === appId);
+      document.getElementById("shareModalBackdrop").classList.remove("open");
+      if (app) enterStakeholderView(app, true);
+    });
+
+    document.getElementById("downloadStakeholderBtn").addEventListener("click", () => {
+      const appId = document.getElementById("shareAppSelect").value;
+      downloadStakeholderHtml(appId);
+    });
+
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      }
+    });
+
+    document.getElementById("addAppBtn").addEventListener("click", () => {
+      document.getElementById("addModalBackdrop").classList.add("open");
+    });
+
+    const closeAddModal = () => document.getElementById("addModalBackdrop").classList.remove("open");
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+
+    document.getElementById("addAppForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newApp = {
+        id: "app-" + Date.now(),
+        name: document.getElementById("newAppName").value.trim(),
+        domain: document.getElementById("newAppDomain").value.trim(),
+        stage: "Intake & Discovery",
+        status: document.getElementById("newAppStatus").value,
+        targetDate: document.getElementById("newAppDate").value,
+        appOwner: document.getElementById("newAppOwner").value.trim() || "TBD",
+        supportLead: document.getElementById("newAppLead").value.trim() || "TBD",
+        steps: makeSteps(0),
+        stepNotes: {},
+        stepDates: {},
+        blocker: (() => {
+          const raw = sanitizeRichHtml(document.getElementById("newAppBlocker").innerHTML);
+          return stripHtml(raw) ? raw : "";
+        })(),
+        notes: "Added via Stakeholder Dashboard."
+      };
+      apps.unshift(newApp);
+      saveApps();
+      renderAll();
+      e.target.reset();
+      document.getElementById("newAppBlocker").innerHTML = "";
+      closeAddModal();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      apps = JSON.parse(JSON.stringify(DEFAULT_APPS));
+      saveApps();
+      renderAll();
+    });
+
+    // Theme handling
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(savedTheme);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Initial render: check if scoped to a single application (?app=... or #app=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashMatch = window.location.hash.match(/app=([^&]+)/i);
+    const scopedParam = urlParams.get("app") || (hashMatch ? hashMatch[1] : null);
+    const scopedApp = findAppByParam(scopedParam);
+
+    if (scopedApp) {
+      enterStakeholderView(scopedApp, false);
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
