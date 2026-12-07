@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Application Support Onboarding Dashboard</title>
   <style>
     :root {
@@ -1030,11 +1029,12 @@
     <header class="header">
       <div class="header-title">
         <h1 id="headerTitle">Application Support Onboarding Dashboard</h1>
-        <p id="lastUpdatedLabel">Stakeholder Readiness Tracker &bull; As of Dec 4, 2026</p>
+        <p id="lastUpdatedLabel">Stakeholder Readiness Tracker • As of Dec 4, 2026</p>
       </div>
       <div class="header-actions">
-        <button class="btn" id="themeToggleBtn" title="Toggle Light/Dark Mode">Theme</button>
+        <button class="btn" id="themeToggleBtn" title="Toggle Light/Dark Mode">Light Mode</button>
         <button class="btn portfolio-only" id="openShareModalBtn" title="Share a single-application view with stakeholders">Share View</button>
+        <button class="btn portfolio-only" id="exportGitHubBtn" title="Download index.html with all current edits baked in for GitHub Pages">Export for GitHub</button>
         <button class="btn portfolio-only" id="exportCsvBtn">Export CSV</button>
         <button class="btn portfolio-only" id="resetDataBtn" title="Restore sample dataset">Reset Demo</button>
         <button class="btn btn-primary portfolio-only" id="addAppBtn">+ Add Application</button>
@@ -1071,7 +1071,7 @@
       <!-- Filter & View Controls -->
       <section class="controls-bar">
         <div class="filters-left">
-          <input type="text" class="search-input" id="searchInput" placeholder="Search app, domain, owner, or support lead..." />
+          <input type="text" class="search-input" id="searchInput" placeholder="Search app, domain, owner, or support lead...">
           <select class="select-input" id="statusFilter">
             <option value="ALL">All Statuses</option>
             <option value="On Track">On Track</option>
@@ -1082,10 +1082,10 @@
           </select>
           <select class="select-input" id="stageFilter">
             <option value="ALL">All Stages</option>
-            <option value="Intake & Discovery">Intake &amp; Discovery</option>
-            <option value="Workflow Design & Infrastructure Setup">Workflow Design &amp; Infrastructure Setup</option>
-            <option value="Knowledge Transfer & Access Provisioning">Knowledge Transfer &amp; Access Provisioning</option>
-            <option value="Go-Live Preparation & Training">Go-Live Preparation &amp; Training</option>
+            <option value="Intake &amp; Discovery">Intake &amp; Discovery</option>
+            <option value="Workflow Design &amp; Infrastructure Setup">Workflow Design &amp; Infrastructure Setup</option>
+            <option value="Knowledge Transfer &amp; Access Provisioning">Knowledge Transfer &amp; Access Provisioning</option>
+            <option value="Go-Live Preparation &amp; Training">Go-Live Preparation &amp; Training</option>
             <option value="Launch and Hypercare">Launch and Hypercare</option>
             <option value="Steady-State Operations">Steady-State Operations</option>
           </select>
@@ -1142,7 +1142,7 @@
         <div class="form-field">
           <label>Scoped Link (for hosted / shared URL)</label>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="shareUrlInput" readonly />
+            <input type="text" id="shareUrlInput" readonly="">
             <button type="button" class="btn" id="copyShareUrlBtn" style="white-space:nowrap;">Copy Link</button>
           </div>
         </div>
@@ -1168,24 +1168,24 @@
         <div class="modal-body">
           <div class="form-field">
             <label>Application Name *</label>
-            <input type="text" id="newAppName" required placeholder="e.g., Partner Billing Gateway" />
+            <input type="text" id="newAppName" required="" placeholder="e.g., Partner Billing Gateway">
           </div>
           <div class="form-field">
             <label>Business Domain / Team *</label>
-            <input type="text" id="newAppDomain" required placeholder="e.g., Finance & Commerce" />
+            <input type="text" id="newAppDomain" required="" placeholder="e.g., Finance &amp; Commerce">
           </div>
           <div class="form-field">
             <label>Status Date *</label>
-            <input type="date" id="newAppDate" required value="2027-01-15" />
+            <input type="date" id="newAppDate" required="" value="2027-01-15">
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="form-field">
               <label>Application Owner</label>
-              <input type="text" id="newAppOwner" placeholder="e.g., Maya Lin" />
+              <input type="text" id="newAppOwner" placeholder="e.g., Maya Lin">
             </div>
             <div class="form-field">
               <label>Support Lead</label>
-              <input type="text" id="newAppLead" placeholder="e.g., Jordan Patel" />
+              <input type="text" id="newAppLead" placeholder="e.g., Jordan Patel">
             </div>
           </div>
           <div class="form-field">
@@ -1205,7 +1205,7 @@
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('bold', 'newAppBlocker')" title="Bold"><strong>B</strong></button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('italic', 'newAppBlocker')" title="Italic"><em>I</em></button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('underline', 'newAppBlocker')" title="Underline"><u>U</u></button>
-                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', 'newAppBlocker')" title="Bullet List">&bull; List</button>
+                <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertUnorderedList', 'newAppBlocker')" title="Bullet List">• List</button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichCmd('insertOrderedList', 'newAppBlocker')" title="Numbered List">1. List</button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault(); execRichLink('newAppBlocker')" title="Insert Link">Link</button>
                 <button type="button" class="rte-btn" onmousedown="event.preventDefault();" onclick="execRichClearFormat('newAppBlocker')" title="Clear Formatting">Clear Format</button>
@@ -1264,75 +1264,198 @@
       "Steady-State Operations"
     ];
 
+    // __DEFAULT_APPS_START__
     const DEFAULT_APPS = [
-      {
-        id: "app-1",
-        name: "AMITY",
-        domain: "Application Support Onboarding",
-        stage: "Go-Live Preparation & Training",
-        status: "On Track",
-        targetDate: "2026-12-18",
-        appOwner: "TBD",
-        supportLead: "TBD",
-        steps: makeSteps(12),
-        blocker: "",
-        notes: "Steps 1–12 completed. In-app support workflow update and end user communication plan in progress."
-      },
-      {
-        id: "app-2",
-        name: "Apple Ticketing Tool",
-        domain: "Application Support Onboarding",
-        stage: "Knowledge Transfer & Access Provisioning",
-        status: "On Track",
-        targetDate: "2026-12-29",
-        appOwner: "TBD",
-        supportLead: "TBD",
-        steps: makeSteps(8),
-        blocker: "",
-        notes: "Kick off, questionnaire, demos, Zendesk form, Slack channel, and SOP review completed. Environment access next."
-      },
-      {
-        id: "app-3",
-        name: "Cudos",
-        domain: "Application Support Onboarding",
-        stage: "Intake & Discovery",
-        status: "On Track",
-        targetDate: "2027-01-15",
-        appOwner: "TBD",
-        supportLead: "TBD",
-        steps: makeSteps(3),
-        blocker: "",
-        notes: "Kick off call, questionnaire review, and application demos completed. Questionnaire analysis underway."
-      },
-      {
-        id: "app-4",
-        name: "Kroma",
-        domain: "Application Support Onboarding",
-        stage: "Launch and Hypercare",
-        status: "On Track",
-        targetDate: "2026-12-11",
-        appOwner: "TBD",
-        supportLead: "TBD",
-        steps: makeSteps(18),
-        blocker: "",
-        notes: "Support launched and currently in Hypercare period. Monthly stakeholder check-in setup next."
-      },
-      {
-        id: "app-5",
-        name: "Watchlist",
-        domain: "Application Support Onboarding",
-        stage: "Workflow Design & Infrastructure Setup",
-        status: "Delayed",
-        targetDate: "2027-01-08",
-        appOwner: "TBD",
-        supportLead: "TBD",
-        steps: makeSteps(6),
-        blocker: "Pending Slack channel setup and Help Desk environment access provisioning.",
-        notes: "Zendesk form built; awaiting SOPs & environment access to proceed."
-      }
-    ];
+  {
+    "id": "app-1",
+    "name": "AMITY",
+    "domain": "Application Support Onboarding",
+    "stage": "Go-Live Preparation & Training",
+    "status": "On Track",
+    "targetDate": "2026-12-18",
+    "appOwner": "Brendan Busch",
+    "supportLead": "Jeff Wilson",
+    "steps": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true,
+      "step5": true,
+      "step6": false,
+      "step7": false,
+      "step8": false,
+      "step9": false,
+      "step10": false,
+      "step11": false,
+      "step12": false,
+      "step13": false,
+      "step14": false,
+      "step15": false,
+      "step16": false,
+      "step17": false,
+      "step18": false,
+      "step19": false,
+      "step20": false
+    },
+    "blocker": "",
+    "notes": "",
+    "stepNotes": {
+      "step1": "WebEx Recording: <a href=\"https://appleinc.webex.com/appleinc/ldr.php?RCID=5cecd2ad9afe7841e8fbc87c03e682c4\" target=\"_blank\" rel=\"noopener noreferrer\">AMITY + Technical Application Support Kickoff Call</a>&nbsp;<div>PW: Jj8mVnXz</div>",
+      "step3": "<p><a href=\"https://appleinc.webex.com/appleinc/ldr.php?RCID=e4cf0297fa7fa5c9b1a534056e11a22b\" rel=\"noopener noreferrer\" target=\"_blank\">AMITY Application Demos</a></p><p>PW: uPGaWm9K</p>",
+      "step4": "<div><ul><li><span>Reviewed with Simone alongside JIRA tickets submitted by Brendan</span></li><li><span>No major notes or flags for support</span></li></ul></div>",
+      "step5": "<a href=\"https://miro.com/app/board/uXjVEHRorBk=/?share_link_id=92189698565\" target=\"_blank\" rel=\"noopener noreferrer\">AMITY Miro board link</a><div><br></div><div><div>Brendan to verify with team:</div><div>&nbsp; &nbsp; - will they takeover ticket communication with end users or defer to HD?</div><div>&nbsp; &nbsp; - who will close ZD tickets?</div></div>"
+    },
+    "stepDates": {
+      "step1": "2026-09-08",
+      "step2": "2026-10-16",
+      "step3": "2026-10-26",
+      "step4": "2026-11-10",
+      "step5": "2026-11-19"
+    }
+  },
+  {
+    "id": "app-2",
+    "name": "Apple Ticketing Tool",
+    "domain": "Application Support Onboarding",
+    "stage": "Knowledge Transfer & Access Provisioning",
+    "status": "On Track",
+    "targetDate": "2026-12-29",
+    "appOwner": "TBD",
+    "supportLead": "TBD",
+    "steps": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true,
+      "step5": true,
+      "step6": true,
+      "step7": true,
+      "step8": true,
+      "step9": false,
+      "step10": false,
+      "step11": false,
+      "step12": false,
+      "step13": false,
+      "step14": false,
+      "step15": false,
+      "step16": false,
+      "step17": false,
+      "step18": false,
+      "step19": false,
+      "step20": false
+    },
+    "blocker": "",
+    "notes": ""
+  },
+  {
+    "id": "app-3",
+    "name": "Cudos",
+    "domain": "Application Support Onboarding",
+    "stage": "Intake & Discovery",
+    "status": "Blocked",
+    "targetDate": "2027-01-15",
+    "appOwner": "TBD",
+    "supportLead": "TBD",
+    "steps": {
+      "step1": false,
+      "step2": false,
+      "step3": false,
+      "step4": false,
+      "step5": false,
+      "step6": false,
+      "step7": false,
+      "step8": false,
+      "step9": false,
+      "step10": false,
+      "step11": false,
+      "step12": false,
+      "step13": false,
+      "step14": false,
+      "step15": false,
+      "step16": false,
+      "step17": false,
+      "step18": false,
+      "step19": false,
+      "step20": false
+    },
+    "blocker": "",
+    "notes": "",
+    "stepNotes": {
+      "step20": ""
+    }
+  },
+  {
+    "id": "app-4",
+    "name": "Kroma",
+    "domain": "Application Support Onboarding",
+    "stage": "Launch and Hypercare",
+    "status": "On Track",
+    "targetDate": "2026-12-11",
+    "appOwner": "Nate Adams",
+    "supportLead": "Jeff Wilson",
+    "steps": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true,
+      "step5": true,
+      "step6": true,
+      "step7": true,
+      "step8": true,
+      "step9": true,
+      "step10": true,
+      "step11": true,
+      "step12": true,
+      "step13": true,
+      "step14": true,
+      "step15": true,
+      "step16": true,
+      "step17": true,
+      "step18": true,
+      "step19": false,
+      "step20": false
+    },
+    "blocker": "",
+    "notes": "Support launched and currently in Hypercare period. Monthly stakeholder check-in setup next."
+  },
+  {
+    "id": "app-5",
+    "name": "Watchlist",
+    "domain": "Application Support Onboarding",
+    "stage": "Workflow Design & Infrastructure Setup",
+    "status": "Delayed",
+    "targetDate": "2027-01-08",
+    "appOwner": "TBD",
+    "supportLead": "TBD",
+    "steps": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true,
+      "step5": true,
+      "step6": true,
+      "step7": false,
+      "step8": false,
+      "step9": false,
+      "step10": false,
+      "step11": false,
+      "step12": false,
+      "step13": false,
+      "step14": false,
+      "step15": false,
+      "step16": false,
+      "step17": false,
+      "step18": false,
+      "step19": false,
+      "step20": false
+    },
+    "blocker": "",
+    "notes": ""
+  }
+];
 
-    const STORAGE_KEY = "app_support_onboarding_v6";
+    const STORAGE_KEY = "app_support_onboarding_1796681067464";
+    // __DEFAULT_APPS_END__
     const THEME_KEY = "app_support_theme_v1";
 
     let apps = loadApps();
@@ -2218,6 +2341,40 @@
       closeAddModal();
     });
 
+    function exportForGitHub() {
+      const clone = document.documentElement.cloneNode(true);
+      ["kpiGrid", "stageChart", "stepChart", "mainContent", "stakeholderSpace", "drawerBody", "shareAppSelect"].forEach(id => {
+        const el = clone.querySelector("#" + id);
+        if (el) el.innerHTML = "";
+      });
+      ["drawerBackdrop", "shareModalBackdrop", "addModalBackdrop"].forEach(id => {
+        const el = clone.querySelector("#" + id);
+        if (el) el.classList.remove("open");
+      });
+
+      const scripts = clone.querySelectorAll("script");
+      const mainScript = scripts[scripts.length - 1];
+      if (mainScript) {
+        const serializedApps = JSON.stringify(apps, null, 2).replace(/<\/script>/gi, "<\\/script>");
+        const newKey = "app_support_onboarding_" + Date.now();
+        const block = `// __DEFAULT_APPS_START__\n    const DEFAULT_APPS = ${serializedApps};\n\n    const STORAGE_KEY = "${newKey}";\n    // __DEFAULT_APPS_END__`;
+        mainScript.textContent = mainScript.textContent.replace(
+          /\/\/ __DEFAULT_APPS_START__[\s\S]*?\/\/ __DEFAULT_APPS_END__/,
+          block
+        );
+      }
+
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "index.html";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportGitHubBtn").addEventListener("click", exportForGitHub);
     document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
 
     document.getElementById("resetDataBtn").addEventListener("click", () => {
@@ -2254,5 +2411,6 @@
       renderAll();
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
