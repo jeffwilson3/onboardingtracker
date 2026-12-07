@@ -1297,7 +1297,7 @@
       "step19": false,
       "step20": false
     },
-    "blocker": "",
+    "blocker": "Awaiting Brendan response/feedback from team on Zendesk decisions",
     "notes": "",
     "stepNotes": {
       "step1": "WebEx Recording: <a href=\"https://appleinc.webex.com/appleinc/ldr.php?RCID=5cecd2ad9afe7841e8fbc87c03e682c4\" target=\"_blank\" rel=\"noopener noreferrer\">AMITY + Technical Application Support Kickoff Call</a>&nbsp;<div>PW: Jj8mVnXz</div>",
@@ -1454,7 +1454,7 @@
   }
 ];
 
-    const STORAGE_KEY = "app_support_onboarding_1796684533659";
+    const STORAGE_KEY = "app_support_onboarding_1796685903670";
     // __DEFAULT_APPS_END__
     const THEME_KEY = "app_support_theme_v1";
 
@@ -1715,7 +1715,7 @@
 
       document.getElementById("drawerBody").innerHTML = `
         <div class="drawer-section">
-          <h4>Active Blocker / Risk</h4>
+          <h4>Current Phase Notes / Blockers / Risks</h4>
           ${renderRichEditor({
             id: `rte-blocker-${app.id}`,
             value: app.blocker || "",
@@ -2082,7 +2082,7 @@
             ${stripHtml(app.blocker) ? `
               <div class="card">
                 <div class="card-header" style="margin-bottom:10px;">
-                  <div class="card-title" style="color:var(--red);">Active Blocker / Risk</div>
+                  <div class="card-title" style="color:var(--red);">Current Phase Notes / Blockers / Risks</div>
                 </div>
                 <div class="blocker-box rich-content">${sanitizeRichHtml(app.blocker)}</div>
               </div>
