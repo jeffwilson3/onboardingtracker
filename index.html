@@ -1093,6 +1093,7 @@
         <div class="view-toggle">
           <button id="tableViewBtn" class="active">Table</button>
           <button id="boardViewBtn">Board</button>
+          <button id="previewViewBtn">App Previews</button>
         </div>
       </section>
 
@@ -1317,20 +1318,20 @@
     "id": "app-2",
     "name": "Apple Ticketing Tool",
     "domain": "Application Support Onboarding",
-    "stage": "Knowledge Transfer & Access Provisioning",
+    "stage": "Intake & Discovery",
     "status": "On Track",
     "targetDate": "2026-12-29",
-    "appOwner": "TBD",
-    "supportLead": "TBD",
+    "appOwner": "Brian Strasburger, Jamie Escoto",
+    "supportLead": "Jeff Wilson",
     "steps": {
       "step1": true,
       "step2": true,
       "step3": true,
       "step4": true,
-      "step5": true,
-      "step6": true,
-      "step7": true,
-      "step8": true,
+      "step5": false,
+      "step6": false,
+      "step7": false,
+      "step8": false,
       "step9": false,
       "step10": false,
       "step11": false,
@@ -1345,7 +1346,9 @@
       "step20": false
     },
     "blocker": "",
-    "notes": ""
+    "notes": "",
+    "stepNotes": {},
+    "stepDates": {}
   },
   {
     "id": "app-3",
@@ -1354,8 +1357,8 @@
     "stage": "Intake & Discovery",
     "status": "Blocked",
     "targetDate": "2027-01-15",
-    "appOwner": "TBD",
-    "supportLead": "TBD",
+    "appOwner": "Bryan Hiransomboon",
+    "supportLead": "Jeff Wilson",
     "steps": {
       "step1": false,
       "step2": false,
@@ -1378,7 +1381,7 @@
       "step19": false,
       "step20": false
     },
-    "blocker": "",
+    "blocker": "Awaiting response from Bryan on introduction email and questionnaire acknowledgement",
     "notes": "",
     "stepNotes": {
       "step20": ""
@@ -1425,8 +1428,8 @@
     "stage": "Workflow Design & Infrastructure Setup",
     "status": "Delayed",
     "targetDate": "2027-01-08",
-    "appOwner": "TBD",
-    "supportLead": "TBD",
+    "appOwner": "Christine Faraci",
+    "supportLead": "Jeff Wilson",
     "steps": {
       "step1": true,
       "step2": true,
@@ -1454,12 +1457,13 @@
   }
 ];
 
-    const STORAGE_KEY = "app_support_onboarding_1796685903670";
+    const STORAGE_KEY = "app_support_onboarding_1797017179807";
     // __DEFAULT_APPS_END__
     const THEME_KEY = "app_support_theme_v1";
 
     let apps = loadApps();
     let currentView = "table";
+    let previewAppId = apps.length ? apps[0].id : null;
     let sortField = "targetDate";
     let sortAsc = true;
     let selectedAppId = null;
@@ -1468,6 +1472,33 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
+
+        const prevRaw = localStorage.getItem("app_support_onboarding_v6");
+        if (prevRaw) {
+          const prevApps = JSON.parse(prevRaw);
+          if (Array.isArray(prevApps) && prevApps.length) {
+            const migrated = prevApps.map(a => {
+              if (a.id === "app-2" || a.name === "Apple Ticketing Tool") {
+                const keptNotes = {};
+                const keptDates = {};
+                ["step1", "step2", "step3", "step4"].forEach(k => {
+                  if (a.stepNotes && a.stepNotes[k]) keptNotes[k] = a.stepNotes[k];
+                  if (a.stepDates && a.stepDates[k]) keptDates[k] = a.stepDates[k];
+                });
+                return {
+                  ...a,
+                  stage: "Intake & Discovery",
+                  steps: makeSteps(4),
+                  stepNotes: keptNotes,
+                  stepDates: keptDates
+                };
+              }
+              return a;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_APPS));
     }
@@ -1661,7 +1692,7 @@
             </table>
           </div>
         `;
-      } else {
+      } else if (currentView === "board") {
         const cols = STAGES.map(s => ({ title: s, stages: [s] }));
         container.innerHTML = `
           <div class="board-grid">
@@ -1699,7 +1730,38 @@
             }).join("")}
           </div>
         `;
+      } else {
+        if (!apps.length) {
+          container.innerHTML = `<div class="card empty-state">No applications available to preview.</div>`;
+          return;
+        }
+        if (!previewAppId || !apps.some(a => a.id === previewAppId)) {
+          previewAppId = apps[0].id;
+        }
+        const previewApp = apps.find(a => a.id === previewAppId) || apps[0];
+        container.innerHTML = `
+          <div class="card" style="margin-bottom:16px;padding:14px 18px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);margin-right:4px;">Select Application:</span>
+                ${apps.map(a => `
+                  <button type="button" class="btn btn-sm ${a.id === previewApp.id ? "btn-primary" : ""}" onclick="selectPreviewApp('${a.id}')">${escapeHtml(a.name)}</button>
+                `).join("")}
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-sm" onclick="openDrawer('${previewApp.id}')">Edit ${escapeHtml(previewApp.name)}</button>
+                <button type="button" class="btn btn-sm" onclick="openShareModal('${previewApp.id}')">Share View</button>
+              </div>
+            </div>
+          </div>
+          <div>${buildStakeholderInnerHtml(previewApp, false)}</div>
+        `;
       }
+    }
+
+    function selectPreviewApp(appId) {
+      previewAppId = appId;
+      renderMainContent();
     }
 
     function openDrawer(id) {
@@ -2251,6 +2313,7 @@
       currentView = "table";
       document.getElementById("tableViewBtn").classList.add("active");
       document.getElementById("boardViewBtn").classList.remove("active");
+      document.getElementById("previewViewBtn").classList.remove("active");
       renderMainContent();
     });
 
@@ -2258,6 +2321,15 @@
       currentView = "board";
       document.getElementById("boardViewBtn").classList.add("active");
       document.getElementById("tableViewBtn").classList.remove("active");
+      document.getElementById("previewViewBtn").classList.remove("active");
+      renderMainContent();
+    });
+
+    document.getElementById("previewViewBtn").addEventListener("click", () => {
+      currentView = "preview";
+      document.getElementById("previewViewBtn").classList.add("active");
+      document.getElementById("tableViewBtn").classList.remove("active");
+      document.getElementById("boardViewBtn").classList.remove("active");
       renderMainContent();
     });
 
